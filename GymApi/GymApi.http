@@ -1,0 +1,83 @@
+### 1️⃣ Crear un socio
+POST http://localhost:5203/api/socios
+Content-Type: application/json
+
+{
+  "nombre": "jorge",
+  "apellido": "Vivanco",
+  "dni": "43966861",
+  "telefono": "3812345678",
+  "email": "juan.perez@gmail.com",
+  "direccion": "Calle Falsa 123"
+}
+
+### 2️⃣ Obtener todos los socios
+GET http://localhost:5203/api/socios
+
+### 3️⃣ Obtener un socio por DNI
+GET http://localhost:5203/api/socios/43966861
+
+### 4️⃣ Modificar un socio
+PUT http://localhost:5203/api/socios/43966861
+Content-Type: application/json
+
+{
+  "nombre": "Santiago",
+  "apellido": "Perez",
+  "dni": "43000000", 
+  "telefono": "3812",
+  "email": "juan.perez",
+  "direccion": "Calle "
+}
+
+### 5️⃣ Eliminar un socio
+DELETE http://localhost:5203/api/socios/43966861
+
+### 6️⃣ Crear membresía
+POST http://localhost:5203/api/membresias
+Content-Type: application/json
+
+{
+  "socioId": "43966861",
+  "tipo": "Mensual",
+  "fechaInicio": "2025-11-01T00:00:00",
+  "fechaFin": "2025-11-13T23:59:59",
+  "precio": 10000,
+  "activa": true
+}
+
+### 7️⃣ Obtener todas las membresías
+GET http://localhost:5203/api/membresias
+
+### 8️⃣ Crear un pago
+POST http://localhost:5203/api/pagos
+Content-Type: application/json
+
+{
+  "socioId": "43966861",
+  "fecha": "2025-11-14T12:00:00",
+  "monto": 10000,
+  "metodo": "Efectivo",
+  "observaciones": "Pago mensual"
+}
+
+### 9️⃣ Obtener todos los pagos
+GET http://localhost:5203/api/pagos
+
+### 🔟 Obtener pagos de un socio por DNI (reporte)
+GET http://localhost:5203/api/reportes/PagosPorSocio/43966861
+### Obtener membresías vencidas
+GET http://localhost:5203/api/reportes/MembresiasVencidas
+
+### 1️⃣ Ganancias totales de todos los tiempos
+GET http://localhost:5203/api/reportes/ganancias
+Accept: application/json
+
+### 2️⃣ Ganancias de un año específico (2025)
+GET http://localhost:5203/api/reportes/ganancias?anio=2025
+Accept: application/json
+
+### 3️⃣ Ganancias de un mes específico de un año (Noviembre 2025)
+GET http://localhost:5203/api/reportes/ganancias?anio=2025&mes=12
+Accept: application/json
+
